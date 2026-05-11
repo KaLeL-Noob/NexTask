@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTask | Login & Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Login page matching NexTask dashboard color scheme */
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 1rem;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-header {
+            background: #ffffff;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: transparent;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .login-header h2 {
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header h2 span {
+            color: #3b82f6;
+        }
+        
+        .login-header p {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .login-body {
+            padding: 2rem;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-family: inherit;
+        }
+        
+        .tab-btn.active {
+            color: #3b82f6;
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #3b82f6;
+        }
+        
+        .form-group {
+            display: none;
+        }
+        
+        .form-group.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .input-group-login {
+            margin-bottom: 1.25rem;
+        }
+        
+        .input-group-login input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: white;
+        }
+        
+        .input-group-login input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.875rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .login-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error-message, .success-message {
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+            border-left: 3px solid #dc2626;
+        }
+        
+        .success-message {
+            background: #d1fae5;
+            color: #059669;
+            border-left: 3px solid #059669;
+        }
+        
+        .error-message.show, .success-message.show {
+            display: block;
+        }
+        
+        .demo-note {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .demo-note p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Dark mode support for login page */
+        body.dark-mode .login-wrapper {
+            background: #0f172a;
+        }
+        
+        body.dark-mode .login-container {
+            background: #1e293b;
+        }
+        
+        body.dark-mode .login-header {
+            background: #1e293b;
+            border-bottom-color: #334155;
+        }
+        
+        body.dark-mode .login-header h2 {
+            color: #f1f5f9;
+        }
+        
+        body.dark-mode .input-group-login input {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+        
+        body.dark-mode .input-group-login input:focus {
+            border-color: #3b82f6;
+        }
+        
+        body.dark-mode .demo-note {
+            border-top-color: #334155;
+        }
+        
+        body.dark-mode .tab-btn {
+            color: #94a3b8;
+        }
+        
+        body.dark-mode .tab-btn.active {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <svg width="50" height="50" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect x="5" y="5" width="32" height="32" rx="10" fill="#3b82f6"/>
+                        <!-- N letter left vertical -->
+                        <path d="M13 12L24 30" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- N letter diagonal -->
+                        <path d="M24 12L29 12L29 30" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- N letter right vertical -->
+                        <path d="M13 30L13 12" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Checkmark accent -->
+                        <path d="M27 19L29.5 22L34 16" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Nex<span>Task</span></h2>
+                <p>Smart Cloud Task Management</p>
+            </div>
+            
+            <div class="login-body">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="login">Sign In</button>
+                    <button class="tab-btn" data-tab="signup">Create Account</button>
+                </div>
+                
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="form-group active">
+                    <div class="input-group-login">
+                        <input type="email" id="loginEmail" placeholder="Email address">
+                    </div>
+                    <div class="input-group-login">
+                        <input type="password" id="loginPassword" placeholder="Password">
+                    </div>
+                    <button id="loginBtn" class="login-btn">Sign In</button>
+                </div>
+                
+                <!-- Signup Form -->
+                <div id="signupForm" class="form-group">
+                    <div class="input-group-login">
+                        <input type="text" id="signupName" placeholder="Full name">
+                    </div>
+                    <div class="input-group-login">
+                        <input type="email" id="signupEmail" placeholder="Email address">
+                    </div>
+                    <div class="input-group-login">
+                        <input type="password" id="signupPassword" placeholder="Password (min 6 characters)">
+                    </div>
+                    <div class="input-group-login">
+                        <input type="password" id="signupConfirmPassword" placeholder="Confirm password">
+                    </div>
+                    <button id="signupBtn" class="login-btn">Create Account</button>
+                </div>
+                
+                <div class="demo-note">
+                    <p><i class="fas fa-shield-alt"></i> Your data is securely stored in Firebase Cloud</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.7rem;">
+                        <i class="fas fa-info-circle"></i> Demo: Use any email to test (e.g., test@demo.com)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

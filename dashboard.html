@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTask | Smart Task Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Logo -->
+            <div class="logo-area">
+    <div class="logo-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <rect x="5" y="5" width="32" height="32" rx="10" fill="#3b82f6"/>
+            <path d="M13 12L24 30" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M24 12L29 12L29 30" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 30L13 12" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M27 19L29.5 22L34 16" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+    <div>
+        <h2>Nex<span>Task</span></h2>
+        <p class="tagline">Smart Task Management</p>
+    </div>
+</div>
+
+            <!-- Profile Area -->
+            <div class="profile-area" id="profileArea">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-info">
+                    <h4 id="profileName">Loading...</h4>
+                    <p id="profileEmail">Loading...</p>
+                    <p class="profile-joined" id="profileJoined">Joined: --</p>
+                </div>
+                <button class="profile-edit-btn" id="editProfileBtn" title="Edit Profile">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-card">
+                <h3>Overview</h3>
+                <div class="stat-row">
+                    <span>Pending Tasks</span>
+                    <span id="stat-pending" class="stat-value">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Completed</span>
+                    <span id="stat-completed" class="stat-value">0</span>
+                </div>
+                <div class="stat-row highlight">
+                    <span>Total Tasks</span>
+                    <span id="stat-total" class="stat-value">0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <p class="progress-text" id="progressText">0% Complete</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-section">
+                <h4>Filter Tasks</h4>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- Tip -->
+            <div class="tip-card">
+                <h4><i class="fas fa-lightbulb"></i> Pro Tip</h4>
+                <p id="dynamic-tip">Your tasks are synced to the cloud!</p>
+            </div>
+            
+            <!-- Logout -->
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Task Dashboard</h1>
+                    <p id="syncStatus"><i class="fas fa-cloud-upload-alt"></i> Synced</p>
+                </div>
+                <div class="date-badge" id="currentDate"></div>
+            </header>
+
+            <!-- Search and Sort Bar - FIXED with Sort Dropdown -->
+            <div class="search-sort-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchTasks" placeholder="Search tasks...">
+                </div>
+                <div class="sort-box">
+                    <label>Sort by:</label>
+                    <select id="sortTasks">
+                        <option value="date-desc">Newest First</option>
+                        <option value="date-asc">Oldest First</option>
+                        <option value="due-asc">Due Date (Earliest)</option>
+                        <option value="priority">Priority</option>
+                        <option value="alpha">Alphabetical</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="btn-secondary">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+
+            <!-- Create Task -->
+            <div class="task-creator">
+                <h3>Create New Task</h3>
+                <div class="form-row">
+                    <div class="input-group">
+                        <input type="text" id="taskTitle" placeholder=" " autocomplete="off">
+                        <label>Task Title</label>
+                    </div>
+                    <div class="input-group">
+                        <select id="taskPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="date" id="taskDueDate">
+                        <label>Due Date</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <textarea id="taskDesc" rows="2" placeholder=" "></textarea>
+                    <label>Description (optional)</label>
+                </div>
+                <div class="creator-actions">
+                    <button id="addTaskBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="tasks-header">
+                <h3>Your Tasks <span id="taskCount"></span></h3>
+                <button id="clearCompletedBtn" class="btn-secondary">
+                    <i class="fas fa-trash-alt"></i> Clear Completed
+                </button>
+            </div>
+            
+            <div id="tasksList" class="tasks-list">
+                <div class="empty-state">
+                    <i class="fas fa-cloud-download-alt"></i>
+                    <p>Loading your tasks...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label class="modal-label">Display Name</label>
+                    <input type="text" id="editDisplayName" class="modal-input" placeholder="Enter your name" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label class="modal-label">Email Address</label>
+                    <input type="email" id="editEmail" class="modal-input" readonly>
+                    <small class="modal-hint">Email cannot be changed</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveProfileBtn" class="btn-primary">Save Changes</button>
+                <button id="cancelModalBtn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal - ADD THIS -->
+    <div id="editTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <span class="close-edit-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label class="modal-label">Task Title</label>
+                    <input type="text" id="editTaskTitle" class="modal-input" placeholder="Enter task title">
+                </div>
+                <div class="input-group">
+                    <label class="modal-label">Description</label>
+                    <textarea id="editTaskDesc" class="modal-input" rows="3" placeholder="Enter description (optional)"></textarea>
+                </div>
+                <div class="input-group">
+                    <label class="modal-label">Priority</label>
+                    <select id="editTaskPriority" class="modal-input">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="modal-label">Due Date</label>
+                    <input type="date" id="editTaskDueDate" class="modal-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditTaskBtn" class="btn-primary">Save Changes</button>
+                <button id="cancelEditModalBtn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progress Update Modal -->
+<div id="progressModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3>📊 Update Progress</h3>
+            <span class="close-progress-modal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="task-info-section" id="progressTaskTitle" style="margin-bottom: 1rem; padding: 0.5rem; background: #f1f5f9; border-radius: 12px;">
+                <strong>Task:</strong> <span id="progressTaskName">Loading...</span>
+            </div>
+            
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label class="modal-label">Progress Percentage</label>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="range" id="progressSlider" min="0" max="100" value="0" step="1" style="flex: 1; height: 6px; border-radius: 10px;">
+                    <input type="number" id="progressNumber" min="0" max="100" value="0" style="width: 70px; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 10px; text-align: center;">
+                    <span>%</span>
+                </div>
+            </div>
+            
+            <div class="input-group" style="margin-bottom: 1rem;">
+                <label class="modal-label">Progress Note (optional)</label>
+                <textarea id="progressNote" rows="3" placeholder="What did you accomplish? E.g., Finished chapter 1, Completed research, etc." style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 12px; font-family: inherit; resize: vertical;"></textarea>
+            </div>
+            
+            <div class="progress-preview" style="margin-top: 1rem; padding: 0.75rem; background: #f1f5f9; border-radius: 12px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="font-size: 0.7rem; color: #64748b;">Progress Preview:</span>
+                    <span id="previewPercent" style="font-size: 0.7rem; font-weight: 600; color: #667eea;">0%</span>
+                </div>
+                <div style="background: #e2e8f0; border-radius: 10px; height: 8px; overflow: hidden;">
+                    <div id="previewBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 10px; transition: width 0.2s;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="saveProgressBtn" class="btn-primary">Save Progress</button>
+            <button id="cancelProgressBtn" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
